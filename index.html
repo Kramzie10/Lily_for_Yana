@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Averyiana! 🎉</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div class="balloons" aria-hidden="true"></div>
+
+    <header class="landing" id="landing">
+      <div class="landing__inner">
+        <h1 class="birthday-title">Happy Birthday, Averyiana! 🎉</h1>
+        <p class="subtitle">A little magical surprise made with love ✨</p>
+        <button id="celebrate-btn" class="btn btn--primary">Click to Celebrate</button>
+      </div>
+    </header>
+
+    <main id="main-content" class="main-content hidden">
+      <section class="card message-card" id="message">
+        <h2>Dear Averyiana 💖</h2>
+        <p>
+          [Your heartfelt birthday message goes here — celebrate her kindness, joy, and
+          all the little ways she makes life brighter.]
+        </p>
+      </section>
+
+      <section class="card cake-section" id="cake">
+        <h2>Make a Birthday Wish 🕯️</h2>
+        <p>Click each candle to blow it out.</p>
+        <div class="cake-wrapper" role="group" aria-label="Interactive birthday cake with candles">
+          <div class="cake-body"></div>
+          <div class="cake-icing"></div>
+          <div class="candles" id="candles"></div>
+          <div class="wish-message" id="wish-message">Make a wish! 🌟</div>
+        </div>
+      </section>
+
+      <section class="card fun-widget" id="fun-widget">
+        <h2>Averyiana has been awesome for <span id="awesome-years">0</span> years! ✨</h2>
+        <p class="hint">(Set Averyiana's birth year in <code>script.js</code> to personalize this.)</p>
+      </section>
+
+      <section class="card gallery" id="gallery">
+        <h2>Photo & Memory Gallery 📸</h2>
+        <div class="gallery-grid">
+          <img src="https://picsum.photos/seed/avery1/600/400" alt="Memory placeholder 1" />
+          <img src="https://picsum.photos/seed/avery2/600/400" alt="Memory placeholder 2" />
+          <img src="https://picsum.photos/seed/avery3/600/400" alt="Memory placeholder 3" />
+          <img src="https://picsum.photos/seed/avery4/600/400" alt="Memory placeholder 4" />
+        </div>
+      </section>
+
+      <section class="card gift-gallery" id="gifts">
+        <h2>Gifts for Averyiana 🎁</h2>
+        <p>Tap a gift to unwrap the surprise!</p>
+
+        <div class="gift-row" id="gift-row">
+          <button class="gift-box" data-gift="lily" aria-controls="gift-display" aria-label="Open lily flower gift">
+            <span class="gift-lid"></span>
+            <span class="gift-ribbon"></span>
+            <span class="gift-body"></span>
+          </button>
+
+          <button class="gift-box" data-gift="letter" aria-controls="gift-display" aria-label="Open letter gift">
+            <span class="gift-lid"></span>
+            <span class="gift-ribbon"></span>
+            <span class="gift-body"></span>
+          </button>
+
+          <button class="gift-box" data-gift="wishjar" aria-controls="gift-display" aria-label="Open wish jar gift">
+            <span class="gift-lid"></span>
+            <span class="gift-ribbon"></span>
+            <span class="gift-body"></span>
+          </button>
+        </div>
+
+        <div id="gift-display" class="gift-display" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <button id="music-toggle" class="music-toggle" aria-label="Play background music">♫</button>
+    <audio id="bg-music" loop preload="none">
+      <source src="assets/placeholder-birthday-music.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <div class="modal hidden" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+      <div class="modal__content">
+        <button class="modal__close" id="close-letter" aria-label="Close letter">×</button>
+        <h3 id="letter-title">A Letter of Thankfulness 💌</h3>
+        <div id="letter-lines" class="letter-lines"></div>
+        <svg class="signature" viewBox="0 0 120 40" aria-hidden="true">
+          <path d="M5 25 C20 5, 40 40, 60 20 S100 10, 115 30" />
+        </svg>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
