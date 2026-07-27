@@ -52,11 +52,24 @@
 
       <section class="card gallery" id="gallery">
         <h2>Photo & Memory Gallery 📸</h2>
-        <div class="gallery-grid">
-          <img src="https://picsum.photos/seed/avery1/600/400" alt="Memory placeholder 1" />
-          <img src="https://picsum.photos/seed/avery2/600/400" alt="Memory placeholder 2" />
-          <img src="https://picsum.photos/seed/avery3/600/400" alt="Memory placeholder 3" />
-          <img src="https://picsum.photos/seed/avery4/600/400" alt="Memory placeholder 4" />
+        <p class="hint">Tap a photo to open it and play its own memory tune.</p>
+        <div class="gallery-grid" id="gallery-grid">
+          <button class="gallery-item" data-title="Memory One" data-music="assets/photo1-music.mp3">
+            <img src="https://picsum.photos/seed/avery1/600/400" alt="Memory placeholder 1" />
+            <span class="gallery-item__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="gallery-item" data-title="Memory Two" data-music="assets/photo2-music.mp3">
+            <img src="https://picsum.photos/seed/avery2/600/400" alt="Memory placeholder 2" />
+            <span class="gallery-item__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="gallery-item" data-title="Memory Three" data-music="assets/photo3-music.mp3">
+            <img src="https://picsum.photos/seed/avery3/600/400" alt="Memory placeholder 3" />
+            <span class="gallery-item__play" aria-hidden="true">▶</span>
+          </button>
+          <button class="gallery-item" data-title="Memory Four" data-music="assets/photo4-music.mp3">
+            <img src="https://picsum.photos/seed/avery4/600/400" alt="Memory placeholder 4" />
+            <span class="gallery-item__play" aria-hidden="true">▶</span>
+          </button>
         </div>
       </section>
 
@@ -102,6 +115,16 @@
         <svg class="signature" viewBox="0 0 120 40" aria-hidden="true">
           <path d="M5 25 C20 5, 40 40, 60 20 S100 10, 115 30" />
         </svg>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="photo-modal" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+      <div class="modal__content photo-modal__content">
+        <button class="modal__close" id="close-photo-modal" aria-label="Close photo">×</button>
+        <h3 id="photo-modal-title">Memory</h3>
+        <img id="photo-modal-image" class="photo-modal__image" src="" alt="" />
+        <button id="photo-modal-play" class="btn btn--primary photo-modal__play-btn">▶ Play music for this photo</button>
+        <audio id="photo-modal-audio" preload="none"></audio>
       </div>
     </div>
 
