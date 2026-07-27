@@ -192,14 +192,89 @@ function initGiftGallery() {
 
 function renderLilyGift() {
   giftDisplay.innerHTML = `
-    <div class="lily-wrap">
+    <div class="lily-wrap detailed-lily-wrap">
       <h3>🌸 Lilium Flower Gift</h3>
-      <svg viewBox="0 0 220 300" role="img" aria-label="Animated lilium flower">
-        <path class="draw" d="M110 270 C108 220, 108 180, 110 120" stroke="#4d9a63" stroke-width="6" fill="none" />
-        <ellipse class="petal" cx="110" cy="110" rx="20" ry="50" fill="#ff8bb8" style="animation-delay:0.2s" />
-        <ellipse class="petal" cx="92" cy="116" rx="16" ry="42" fill="#ffa2c6" transform="rotate(-24 92 116)" style="animation-delay:0.4s" />
-        <ellipse class="petal" cx="128" cy="116" rx="16" ry="42" fill="#ffa2c6" transform="rotate(24 128 116)" style="animation-delay:0.6s" />
-        <circle class="petal" cx="110" cy="112" r="9" fill="#ffdb5d" style="animation-delay:0.8s" />
+      <svg class="detailed-lily" viewBox="0 0 360 420" role="img" aria-label="Detailed animated tiger lily flower">
+        <defs>
+          <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7fcf88" />
+            <stop offset="100%" stop-color="#4d9a63" />
+          </linearGradient>
+          <radialGradient id="petalGradMain" cx="50%" cy="35%" r="72%">
+            <stop offset="0%" stop-color="#ffd6e8" />
+            <stop offset="42%" stop-color="#ff9bc5" />
+            <stop offset="100%" stop-color="#f27daf" />
+          </radialGradient>
+          <radialGradient id="petalGradSoft" cx="50%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#ffe4ee" />
+            <stop offset="55%" stop-color="#ffb4d2" />
+            <stop offset="100%" stop-color="#f79fc6" />
+          </radialGradient>
+          <linearGradient id="filamentGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f7e79b" />
+            <stop offset="100%" stop-color="#d6b85d" />
+          </linearGradient>
+          <linearGradient id="antherGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b46a2c" />
+            <stop offset="100%" stop-color="#7f3f11" />
+          </linearGradient>
+          <filter id="sparkleGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <g class="lily-stem-group">
+          <path class="lily-stem draw" d="M180 380 C175 315, 174 260, 180 212" fill="none" stroke="url(#stemGrad)" stroke-width="10" stroke-linecap="round" />
+          <path class="lily-leaf leaf-left" d="M178 310 C138 296, 112 265, 100 225 C133 239, 161 262, 182 296 Z" fill="#4f9d64" />
+          <path class="lily-leaf leaf-right" d="M184 332 C222 320, 248 292, 266 254 C230 266, 204 292, 182 320 Z" fill="#5eb576" />
+        </g>
+
+        <g class="lily-flower-core">
+          <g class="petal-group petal-back">
+            <path class="petal-shape petal-b1" d="M178 212 C132 182, 112 130, 132 86 C167 98, 190 136, 188 198 Z" fill="url(#petalGradSoft)" />
+            <path class="petal-shape petal-b2" d="M182 212 C226 182, 250 132, 232 88 C194 100, 172 138, 172 198 Z" fill="url(#petalGradSoft)" />
+            <path class="petal-shape petal-b3" d="M180 214 C134 230, 96 222, 70 192 C103 166, 142 166, 176 196 Z" fill="url(#petalGradSoft)" />
+          </g>
+
+          <g class="petal-group petal-front">
+            <path class="petal-shape petal-f1" d="M180 214 C122 250, 82 246, 56 214 C90 184, 132 184, 178 204 Z" fill="url(#petalGradMain)" />
+            <path class="petal-shape petal-f2" d="M180 214 C238 252, 278 246, 302 214 C268 184, 226 184, 182 204 Z" fill="url(#petalGradMain)" />
+            <path class="petal-shape petal-f3" d="M180 214 C174 275, 146 306, 114 304 C110 260, 132 232, 172 210 Z" fill="url(#petalGradMain)" />
+          </g>
+
+          <g class="freckles" fill="#c73f6f" opacity="0.75">
+            <circle cx="152" cy="190" r="2.1" /> <circle cx="160" cy="184" r="1.8" /> <circle cx="168" cy="194" r="2.2" />
+            <circle cx="142" cy="202" r="1.9" /> <circle cx="149" cy="210" r="1.7" /> <circle cx="159" cy="205" r="1.6" />
+            <circle cx="205" cy="188" r="2.2" /> <circle cx="214" cy="196" r="2.0" /> <circle cx="221" cy="204" r="1.8" />
+            <circle cx="195" cy="200" r="1.7" /> <circle cx="202" cy="209" r="1.5" /> <circle cx="210" cy="214" r="1.7" />
+            <circle cx="176" cy="238" r="1.8" /> <circle cx="168" cy="246" r="1.5" /> <circle cx="186" cy="248" r="1.6" />
+            <circle cx="142" cy="218" r="1.4" /> <circle cx="222" cy="220" r="1.4" />
+          </g>
+
+          <g class="stamen-group">
+            <g class="stamen s1"><path d="M180 214 C186 196, 194 182, 204 170" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="208" cy="168" rx="7" ry="4" fill="url(#antherGrad)" transform="rotate(18 208 168)" /></g>
+            <g class="stamen s2"><path d="M180 214 C170 198, 161 184, 154 170" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="150" cy="168" rx="7" ry="4" fill="url(#antherGrad)" transform="rotate(-20 150 168)" /></g>
+            <g class="stamen s3"><path d="M180 214 C183 194, 182 178, 180 164" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="180" cy="160" rx="7" ry="4" fill="url(#antherGrad)" /></g>
+            <g class="stamen s4"><path d="M180 214 C192 202, 206 193, 222 187" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="226" cy="186" rx="7" ry="4" fill="url(#antherGrad)" transform="rotate(14 226 186)" /></g>
+            <g class="stamen s5"><path d="M180 214 C168 204, 154 196, 138 190" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="134" cy="188" rx="7" ry="4" fill="url(#antherGrad)" transform="rotate(-14 134 188)" /></g>
+          </g>
+
+          <g class="lily-center" filter="url(#sparkleGlow)">
+            <circle cx="180" cy="214" r="10" fill="#ffd772" />
+            <circle cx="180" cy="214" r="5" fill="#ffe9a6" />
+          </g>
+        </g>
+
+        <g class="sparkles">
+          <circle class="sp sp1" cx="110" cy="142" r="2.2" />
+          <circle class="sp sp2" cx="248" cy="160" r="1.8" />
+          <circle class="sp sp3" cx="214" cy="262" r="2" />
+          <circle class="sp sp4" cx="132" cy="252" r="1.7" />
+        </g>
       </svg>
       <p>A lily for Averyiana — as graceful and rare as you.</p>
     </div>
