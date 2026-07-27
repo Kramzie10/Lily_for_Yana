@@ -101,14 +101,24 @@ function revealMainContent() {
   }, 680);
 }
 
-function initCandles(total = 5) {
+// ------------------------------
+// "22" numeral candle
+// ------------------------------
+// Instead of many individual candles, the cake shows the age (22) as two
+// digit-shaped candles, each topped with its own flickering flame. Blow
+// out both flames to reveal the wish message.
+
+function initCandles(age = "22") {
+  const digits = String(age).split("");
+  const total = digits.length;
   let blownOut = 0;
 
-  for (let i = 0; i < total; i++) {
+  digits.forEach((digit) => {
     const candle = document.createElement("button");
-    candle.className = "candle";
-    candle.style.left = `${90 + i * 42}px`;
-    candle.setAttribute("aria-label", `Candle ${i + 1}`);
+    candle.type = "button";
+    candle.className = "candle-digit";
+    candle.textContent = digit;
+    candle.setAttribute("aria-label", `Candle showing digit ${digit}. Click to blow out.`);
 
     const flame = document.createElement("span");
     flame.className = "flame";
@@ -118,6 +128,7 @@ function initCandles(total = 5) {
       if (!flame.isConnected) return;
 
       flame.remove();
+      candle.classList.add("blown-out");
       createSmoke(candle);
       blownOut += 1;
 
@@ -128,7 +139,7 @@ function initCandles(total = 5) {
     });
 
     candlesContainer.appendChild(candle);
-  }
+  });
 }
 
 function createSmoke(candleEl) {
@@ -194,7 +205,7 @@ function renderLilyGift() {
   giftDisplay.innerHTML = `
     <div class="lily-wrap detailed-lily-wrap">
       <h3>🌸 Lilium Flower Gift</h3>
-      <svg class="detailed-lily" viewBox="0 0 360 420" role="img" aria-label="Detailed animated tiger lily flower">
+      <svg class="detailed-lily blooming" viewBox="0 0 360 420" role="img" aria-label="Detailed animated tiger lily flower blooming open">
         <defs>
           <linearGradient id="stemGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#7fcf88" />
@@ -256,11 +267,11 @@ function renderLilyGift() {
           </g>
 
           <g class="stamen-group">
-            <g class="stamen s1"><path d="M180 214 C186 196, 194 182, 204 170" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="208" cy="168" rx="7" ry="4" fill="url(#antherGrad)" transform="rotate(18 208 168)" /></g>
-            <g class="stamen s2"><path d="M180 214 C170 198, 161 184, 154 170" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="150" cy="168" rx="7" ry="4" fill="url(#antherGrad)" transform="rotate(-20 150 168)" /></g>
+            <g class="stamen s1"><path d="M180 214 C186 196, 194 182, 204 170" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="208" cy="168" rx="7" ry="4" fill="url(#antherGrad)" /></g>
+            <g class="stamen s2"><path d="M180 214 C170 198, 161 184, 154 170" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="150" cy="168" rx="7" ry="4" fill="url(#antherGrad)" /></g>
             <g class="stamen s3"><path d="M180 214 C183 194, 182 178, 180 164" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="180" cy="160" rx="7" ry="4" fill="url(#antherGrad)" /></g>
-            <g class="stamen s4"><path d="M180 214 C192 202, 206 193, 222 187" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="226" cy="186" rx="7" ry="4" fill="url(#antherGrad)" transform="rotate(14 226 186)" /></g>
-            <g class="stamen s5"><path d="M180 214 C168 204, 154 196, 138 190" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="134" cy="188" rx="7" ry="4" fill="url(#antherGrad)" transform="rotate(-14 134 188)" /></g>
+            <g class="stamen s4"><path d="M180 214 C192 202, 206 193, 222 187" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="226" cy="186" rx="7" ry="4" fill="url(#antherGrad)" /></g>
+            <g class="stamen s5"><path d="M180 214 C168 204, 154 196, 138 190" stroke="url(#filamentGrad)" stroke-width="3.2" fill="none" /><ellipse cx="134" cy="188" rx="7" ry="4" fill="url(#antherGrad)" /></g>
           </g>
 
           <g class="lily-center" filter="url(#sparkleGlow)">
