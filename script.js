@@ -19,6 +19,14 @@ const letterModal = document.getElementById("letter-modal");
 const closeLetter = document.getElementById("close-letter");
 const letterLines = document.getElementById("letter-lines");
 
+const galleryGrid = document.getElementById("gallery-grid");
+const photoModal = document.getElementById("photo-modal");
+const closePhotoModal = document.getElementById("close-photo-modal");
+const photoModalTitle = document.getElementById("photo-modal-title");
+const photoModalImage = document.getElementById("photo-modal-image");
+const photoModalPlayBtn = document.getElementById("photo-modal-play");
+const photoModalAudio = document.getElementById("photo-modal-audio");
+
 let confettiPieces = [];
 let confettiAnimationFrame;
 
@@ -162,6 +170,7 @@ function initMusicToggle() {
   musicToggle.addEventListener("click", async () => {
     try {
       if (!isPlaying) {
+        stopPhotoAudio();
         await bgMusic.play();
         isPlaying = true;
         musicToggle.textContent = "❚❚";
@@ -176,6 +185,80 @@ function initMusicToggle() {
       musicToggle.textContent = "⚠";
       musicToggle.setAttribute("aria-label", "Music unavailable");
     }
+  });
+}
+
+// ------------------------------
+// Per-photo music popup
+// ------------------------------
+// Tapping any photo in the gallery opens a popup with that photo and a
+// dedicated "play music" button so each memory can have its own tune.
+
+function initPhotoGallery() {
+  if (!galleryGrid) return;
+
+  galleryGrid.addEventListener("click", (event) => {
+    const item = event.target.closest(".gallery-item");
+    if (!item) return;
+
+    openPhotoModal(item);
+  });
+}
+
+function openPhotoModal(item) {
+  const img = item.querySelector("img");
+  const title = item.dataset.title || "Memory";
+  const musicSrc = item.dataset.music || "";
+
+  photoModalTitle.textContent = title;
+  photoModalImage.src = img ? img.src : "";
+  photoModalImage.alt = img ? img.alt : title;
+
+  stopPhotoAudio();
+  photoModalAudio.src = musicSrc;
+  resetPhotoPlayButton();
+
+  photoModal.classList.remove("hidden");
+}
+
+function resetPhotoPlayButton() {
+  photoModalPlayBtn.textContent = "▶ Play music for this photo";
+  photoModalPlayBtn.setAttribute("aria-label", "Play music for this photo");
+}
+
+function stopPhotoAudio() {
+  photoModalAudio.pause();
+  photoModalAudio.currentTime = 0;
+  resetPhotoPlayButton();
+}
+
+function closePhotoModalHandler() {
+  stopPhotoAudio();
+  photoModal.classList.add("hidden");
+}
+
+function initPhotoModal() {
+  photoModalPlayBtn.addEventListener("click", async () => {
+    try {
+      if (photoModalAudio.paused) {
+        bgMusic.pause();
+        await photoModalAudio.play();
+        photoModalPlayBtn.textContent = "❚❚ Pause music";
+        photoModalPlayBtn.setAttribute("aria-label", "Pause music for this photo");
+      } else {
+        photoModalAudio.pause();
+        resetPhotoPlayButton();
+      }
+    } catch {
+      photoModalPlayBtn.textContent = "⚠ Music unavailable";
+    }
+  });
+
+  photoModalAudio.addEventListener("ended", resetPhotoPlayButton);
+
+  closePhotoModal.addEventListener("click", closePhotoModalHandler);
+  photoModal.addEventListener("click", (e) => {
+    if (e.target === photoModal) closePhotoModalHandler();
   });
 }
 
@@ -200,6 +283,12 @@ function initGiftGallery() {
     if (render) render();
   });
 }
+
+// The flower's core anchor point — every petal, the stem tip, and the
+// center all meet here so blooming animations scale/rotate around a
+// single shared origin instead of drifting apart.
+const LILY_CENTER_X = 180;
+const LILY_CENTER_Y = 214;
 
 function renderLilyGift() {
   giftDisplay.innerHTML = `
@@ -239,15 +328,15 @@ function renderLilyGift() {
         </defs>
 
         <g class="lily-stem-group">
-          <path class="lily-stem draw" d="M180 380 C175 315, 174 260, 180 212" fill="none" stroke="url(#stemGrad)" stroke-width="10" stroke-linecap="round" />
-          <path class="lily-leaf leaf-left" d="M178 310 C138 296, 112 265, 100 225 C133 239, 161 262, 182 296 Z" fill="#4f9d64" />
-          <path class="lily-leaf leaf-right" d="M184 332 C222 320, 248 292, 266 254 C230 266, 204 292, 182 320 Z" fill="#5eb576" />
+          <path class="lily-stem draw" d="M180 380 C176 320, 176 262, ${LILY_CENTER_X} ${LILY_CENTER_Y}" fill="none" stroke="url(#stemGrad)" stroke-width="10" stroke-linecap="round" />
+          <path class="lily-leaf leaf-left" d="M178 312 C138 298, 112 267, 100 227 C133 241, 161 264, 181 298 Z" fill="#4f9d64" />
+          <path class="lily-leaf leaf-right" d="M183 334 C221 322, 247 294, 265 256 C229 268, 203 294, 181 322 Z" fill="#5eb576" />
         </g>
 
         <g class="lily-flower-core">
           <g class="petal-group petal-back">
-            <path class="petal-shape petal-b1" d="M178 212 C132 182, 112 130, 132 86 C167 98, 190 136, 188 198 Z" fill="url(#petalGradSoft)" />
-            <path class="petal-shape petal-b2" d="M182 212 C226 182, 250 132, 232 88 C194 100, 172 138, 172 198 Z" fill="url(#petalGradSoft)" />
+            <path class="petal-shape petal-b1" d="M180 214 C132 182, 112 130, 132 86 C167 98, 190 136, 188 198 Z" fill="url(#petalGradSoft)" />
+            <path class="petal-shape petal-b2" d="M180 214 C226 182, 250 132, 232 88 C194 100, 172 138, 172 198 Z" fill="url(#petalGradSoft)" />
             <path class="petal-shape petal-b3" d="M180 214 C134 230, 96 222, 70 192 C103 166, 142 166, 176 196 Z" fill="url(#petalGradSoft)" />
           </g>
 
@@ -390,3 +479,5 @@ initCandles();
 initAwesomeYears();
 initMusicToggle();
 initGiftGallery();
+initPhotoGallery();
+initPhotoModal();
